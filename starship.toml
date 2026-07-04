@@ -1,0 +1,91 @@
+# Starship Prompt
+
+command_timeout = 1000
+add_newline = true
+
+# Prompt format
+format = """
+[](fg:#CBA6F7)\
+$directory\
+[](fg:#CBA6F7 bg:#313244)\
+$git_branch\
+$git_status\
+[](fg:#313244 bg:#1E1E2E)\
+$golang\
+$rust\
+$python\
+$nodejs\
+$lua\
+[](fg:#1E1E2E)\
+$line_break\
+$character"""
+
+# Directory
+[directory]
+format = "[ $path ]($style)"
+style = "bold fg:#11111B bg:#CBA6F7"
+truncation_length = 0
+home_symbol = "~"
+
+# Git
+[git_branch]
+format = "[ $symbol$branch ]($style)"
+style = "fg:#CDD6F4 bg:#313244"
+symbol = " "
+
+[git_status]
+format = "[$all_status$ahead_behind]($style)"
+style = "fg:#CBA6F7 bg:#313244"
+ahead = " ⇡${count}"
+behind = " ⇣${count}"
+diverged = " ⇕⇡${ahead_count}⇣${behind_count}"
+modified = " ~${count}"
+staged = " +${count}"
+untracked = " ?${count}"
+deleted = " -${count}"
+
+# Prompt character
+[character]
+success_symbol = "[❯](bold fg:#CBA6F7)"
+error_symbol = "[❯](bold fg:#F38BA8)"
+vimcmd_symbol = "[❮](bold fg:#A6E3A1)"
+
+# Languages
+
+[golang]
+format = "[ $symbol$version ]($style)"
+style = "fg:#CDD6F4 bg:#1E1E2E"
+symbol = " "
+
+[rust]
+format = "[ $symbol$version ]($style)"
+style = "fg:#CDD6F4 bg:#1E1E2E"
+symbol = " "
+
+[python]
+format = "[ $symbol$version ]($style)"
+style = "fg:#CDD6F4 bg:#1E1E2E"
+symbol = " "
+
+[nodejs]
+format = "[ $symbol$version ]($style)"
+style = "fg:#CDD6F4 bg:#1E1E2E"
+symbol = "󰎙 "
+
+[lua]
+format = "[ $symbol$version ]($style)"
+style = "fg:#CDD6F4 bg:#1E1E2E"
+symbol = "󰢱 "
+
+# Disabled modules (for performance)
+[package]
+disabled = true
+
+[docker_context]
+disabled = true
+
+[line_break]
+disabled = false
+
+[cmd_duration]
+disabled = true

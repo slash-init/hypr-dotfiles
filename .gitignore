@@ -1,0 +1,15 @@
+# General logs & temp files
+*.log
+*.tmp
+*~
+.DS_Store
+*.socket
+*.lock
+
+# Sensitive or cache data
+*.db
+*.sqlite
+*.sqlite3
+history
+history.sqlite
+cliphist

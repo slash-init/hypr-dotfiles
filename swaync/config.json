@@ -1,0 +1,83 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "layer": "overlay",
+  "control-center-layer": "top",
+  "cssPriority": "application",
+  "control-center-margin-top": 8,
+  "control-center-margin-bottom": 8,
+  "control-center-margin-right": 14,
+  "control-center-margin-left": 0,
+  "control-center-width": 360,
+  "notification-icon-size": 42,
+  "notification-body-image-height": 80,
+  "notification-body-image-width": 200,
+  "timeout": 6,
+  "timeout-low": 4,
+  "timeout-critical": 0,
+  "fit-to-screen": true,
+  "notification-window-width": 340,
+  "keyboard-shortcuts": true,
+  "image-visibility": "when-available",
+  "transition-time": 200,
+  "hide-on-clear": false,
+  "hide-on-action": true,
+  "widgets": [
+    "title",
+    "volume",
+    "backlight",
+    "buttons-grid#toggles",
+    "buttons-grid#actions",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "Notifications",
+      "clear-all-button": true,
+      "button-text": "Clear All"
+    },
+    "volume": {
+      "label": ""
+    },
+    "backlight": {
+      "label": ""
+    },
+    "buttons-grid#toggles": {
+      "actions": [
+        {
+          "label": "  Wi-Fi",
+          "command": "~/.config/rofi/rofi-wifi-menu.sh"
+        },
+        {
+          "label": "  Bluetooth",
+          "command": "~/.config/rofi/rofi-bluetooth.sh"
+        },
+        {
+          "label": "  Do Not Disturb",
+          "command": "swaync-client -t -sw"
+        }
+      ]
+    },
+    "buttons-grid#actions": {
+      "actions": [
+        {
+          "label": "",
+          "command": "hyprlock"
+        },
+        {
+          "label": "󰤄",
+          "command": "systemctl suspend"
+        },
+        {
+          "label": "󰑓",
+          "command": "systemctl reboot"
+        },
+        {
+          "label": "",
+          "command": "systemctl poweroff"
+        }
+      ]
+    }
+  }
+}
